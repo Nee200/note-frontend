@@ -4,7 +4,7 @@ Stand: 21. Oktober 2026. Quelle: `https://github.com/Nee200/note-frontend.git`. 
 
 ## Reproduzierbarer Build
 
-Node.js 24.22.3 oder eine neuere 24.x-Version verwenden:
+Node.js 24.24.0 oder eine neuere 24.x-Version verwenden:
 
 ```powershell
 npm ci
@@ -56,7 +56,7 @@ Cloudflare Workers Builds verwendet folgende **Build-Einstellungen** (nicht Work
 - Deploy command: `bash scripts/cloudflare-deploy.sh deploy`.
 - Non-production branch deploy command: `bash scripts/cloudflare-deploy.sh preview`.
 
-Das Skript lädt Node **24.22.3** direkt von `nodejs.org`, prüft die fest hinterlegte SHA-256-Prüfsumme und startet erst danach `npm ci` und den versionierten Wrangler. Somit laufen Paketinstallation, Shop-Build und Deployment auf der aktuellen Sicherheitsversion. Die Hosting-Installation dieser neuen Node-Version brach am 21.10.2026 vor dem Build ab; dieser Bootstrap umgeht den fehlerhaften Installer. `verify` prüft denselben Download und die tatsächliche Laufzeit in GitHub CI ohne Veröffentlichung. Bei einem Node-Update müssen `.node-version`, Skriptversion und offizielle Linux-x64-Prüfsumme gemeinsam aktualisiert werden.
+Das Skript lädt Node **24.24.0** direkt von `nodejs.org`, prüft die fest hinterlegte SHA-256-Prüfsumme und startet erst danach `npm ci` und den versionierten Wrangler. Somit laufen Paketinstallation, Shop-Build und Deployment auf der aktuellen Sicherheitsversion. Die Hosting-Installation dieser neuen Node-Version brach am 21.10.2026 vor dem Build ab; dieser Bootstrap umgeht den fehlerhaften Installer. `verify` prüft denselben Download und die tatsächliche Laufzeit in GitHub CI ohne Veröffentlichung. Bei einem Node-Update müssen `.node-version`, Skriptversion und offizielle Linux-x64-Prüfsumme gemeinsam aktualisiert werden.
 
 Die konfigurierte Domainzuordnung für `note-fragrances.de` und `www.note-fragrances.de` vor dem tatsächlichen Wechsel im Dashboard kontrollieren. Der Secret-Wert gehört nicht in `wrangler.jsonc`, Git oder den Browser-Build.
 
