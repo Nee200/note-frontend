@@ -15,6 +15,7 @@ test('all published pages load under CSP; malformed carts, mobile layouts and re
         const browserVersion = await browser.version();
         assert.equal(browserVersion, 'Chrome/' + browserConfiguration.chrome.version, 'Use the configured security-patched test browser');
         assert.ok((await puppeteer.executablePath()).includes(browserConfiguration.chrome.version), 'Resolve the project-managed browser for the configured version');
+        assert.equal(await fs.realpath(browser.process().spawnfile), await fs.realpath(await puppeteer.executablePath()), 'Run the project-managed executable');
         for (const file of entries) {
             let adminLoggedIn = false;
             const order = { _id: '0123456789abcdef01234567', orderNumber: '#TEST-1', date: new Date().toISOString(), email: 'synthetic@example.test', name: 'Synthetic Customer', amount: 2999, currency: 'eur', paymentStatus: 'unpaid', status: 'neu', address: { line1: 'Selbstabholung', country: 'DE' }, items: [{ description: 'Testduft', quantity: 1, lineTotalCents: 2999 }] };
