@@ -48,6 +48,7 @@ test('Wrangler debug logs redact credentials and unknown response headers even w
     assert.equal(requests.length, 1, 'only the loopback deployment API should be called');
     assert.match(requests[0].url, /\/workers\/scripts\/fixture\/deployments$/);
     assert.equal(requests[0].authorization, `Bearer ${token}`, 'the request must still authenticate');
+    assert.equal(requests[0].url.includes(token), false, 'credentials must not be sent in a request URL');
     const logFiles = await fs.readdir(path.join(root, 'logs'));
     assert.ok(logFiles.some(name => name.endsWith('.log')), 'the persisted debug log must also be checked');
     for (const name of logFiles) output += await fs.readFile(path.join(root, 'logs', name), 'utf8');
