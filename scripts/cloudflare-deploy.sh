@@ -6,8 +6,8 @@ set -euo pipefail
 case "${1:-}" in deploy|preview|verify) mode="$1" ;; *) echo 'Usage: cloudflare-deploy.sh deploy|preview|verify' >&2; exit 2 ;; esac
 task_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd -- "$task_root"
-version='24.22.3'
-checksum='4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb'
+version='24.24.0'
+checksum='e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17'
 [[ "$(tr -d '\r\n' < .node-version)" == "$version" ]] || { echo 'Update the verified Node archive pin alongside .node-version.' >&2; exit 1; }
 [[ "$(uname -s)" == 'Linux' && "$(uname -m)" == 'x86_64' ]] || { echo 'This bootstrap is for Linux x64 build runners only.' >&2; exit 1; }
 node_dir="$task_root/.cloudflare-node"
