@@ -18,7 +18,7 @@
     "@babel/types": "8.0.6",
     "@fontsource/cormorant-garamond": "5.3.0",
     "@fontsource/inter": "5.3.0",
-    "@fontsource/playfair-display": "5.3.0",
+    "@fontsource/playfair-display": "5.3.1",
     "@fortawesome/fontawesome-free": "7.3.1",
     "miniflare": "5.20261119.0-beta",
     "parse5": "8.1.1",
