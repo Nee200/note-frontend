@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { patch, patchTar } from '../scripts/patch-npm-glob.cjs';
+import { patch, patchTar, patchParser } from '../scripts/patch-npm-glob.cjs';
 
 async function fixture(t, npmVersion = '11.21.2', packageVersion = '13.0.6', packageName = 'glob') {
     const parent = await fs.realpath(os.tmpdir());
@@ -58,4 +58,14 @@ test('npm backport rejects a tampered archive and preserves the installed packag
     await assert.rejects(patch(root), /Package integrity mismatch/);
     assert.equal(request.mock.callCount(), 1);
     await unchanged(root, '13.0.6');
+});
+
+test('selector parser patch rejects a corrupt download without changing npm', async t => {
+    const root = await fixture(t, '11.21.2', '7.1.6', 'postcss-selector-parser');
+    t.mock.method(globalThis, 'fetch', async url => {
+        assert.equal(url, 'https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.8.tgz');
+        return new Response('untrusted');
+    });
+    await assert.rejects(patchParser(root), /Package integrity mismatch/);
+    await unchanged(root, '7.1.6', 'postcss-selector-parser');
 });
